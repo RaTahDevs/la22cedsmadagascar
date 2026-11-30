@@ -1,0 +1,84 @@
+
+/* =================================
+   IDENTITE VISUELLE DU SITE
+================================= */
+
+:root {
+  --primary-color: #142c48;
+  --secondary-color: #d6b66c;
+  --light-color: #ffffff;
+}
+
+/* EN-TETE */
+
+.site-header {
+  background-color: var(--primary-color);
+  color: var(--light-color);
+}
+
+.site-title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.site-subtitle {
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* MENU DE NAVIGATION */
+
+.site-navbar {
+  background-color: #203d5c;
+  border-bottom: 3px solid var(--secondary-color);
+}
+
+.site-navbar .nav-link {
+  color: #ffffff;
+  padding: 14px 18px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+  color: var(--secondary-color);
+}
+
+.site-navbar .navbar-toggler {
+  border-color: var(--secondary-color);
+}
+
+/* PIED DE PAGE */
+
+.site-footer {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-size: 0.9rem;
+  border-top: 3px solid var(--secondary-color);
+}
+
+/* ADAPTATION SMARTPHONE */
+
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-nav {
+    padding: 10px 0;
+  }
+
+  .site-navbar .nav-link {
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .site-title {
+    font-size: 1.55rem;
+  }
+
+  .site-footer {
+    font-size: 0.78rem;
+  }
+}

@@ -1,0 +1,43 @@
+
+/* =================================
+   STYLES GENERAUX DU SITE
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f5f7fa;
+  color: #263445;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+}
+
+/* TITRES DES PAGES */
+
+.page-title {
+  color: #142c48;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  border-bottom: 3px solid #d6b66c;
+  padding-bottom: 12px;
+  display: inline-block;
+}
