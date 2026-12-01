@@ -3,10 +3,10 @@ import { NavLink } from "react-router-dom";
 
 function Navbar() {
   const menus = [
-    { label: "Home", path: "/" },
+    { label: "Accueil", path: "/" },
     { label: "Présentation", path: "/presentation" },
-    { label: "Auditeurs", path: "/auditeurs" },
-    { label: "Sortie", path: "/sortie" },
+    { label: "Les auditeurs", path: "/auditeurs" },
+    { label: "Sortie de promotion", path: "/sortie" },
     { label: "Galeries", path: "/galeries" },
     { label: "Contact", path: "/contact" },
   ];
