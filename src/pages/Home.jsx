@@ -64,6 +64,22 @@ function Home() {
         Bienvenue sur le site officiel de la XXIIᵉ promotion du C.E.D.S Madagascar
       </h5>
 
+      {/* Vidéo de présentation de la promotion */}
+      <section className="home-video-section mb-4">
+        <video
+          className="home-video"
+          src="/Auditeurs.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Vidéo de présentation des auditeurs de la XXIIᵉ promotion du C.E.D.S Madagascar"
+        >
+          Votre navigateur ne prend pas en charge la lecture vidéo.
+        </video>
+      </section>
+
       <section className="visitor-section">
         <div className="visitor-intro">
           <h2>Votre message nous intéresse</h2>
@@ -142,15 +158,9 @@ function Home() {
               <option value="Encadreur ou formateur">
                 Encadreur ou formateur
               </option>
-              <option value="Partenaire">
-                Partenaire
-              </option>
-              <option value="Famille ou proche">
-                Famille ou proche
-              </option>
-              <option value="Autre">
-                Autre
-              </option>
+              <option value="Partenaire">Partenaire</option>
+              <option value="Famille ou proche">Famille ou proche</option>
+              <option value="Autre">Autre</option>
             </select>
           </div>
 

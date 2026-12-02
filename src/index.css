@@ -43,10 +43,75 @@ body {
   display: inline-block;
 }
 
-.site-header {
-  background-image: url("/bgHeader.jpeg");
 
+/* HEADER PRINCIPAL */
+.site-header {
+  width: 100%;
+  min-height: clamp(190px, 32vw, 420px);
+
+  background-image: url("/backgroundHeauder.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
 }
+
+/* CONTENU DU HEADER */
+.site-header .container {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* LOGO */
+.site-logo {
+  width: 2cm;
+  height: 2cm;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* TITRE */
+.site-title {
+  color: #ffffff;
+  font-size: clamp(20px, 3vw, 36px);
+  font-weight: bold;
+  text-shadow: 2px 2px 5px #000000;
+}
+
+/* ADAPTATION AUX SMARTPHONES */
+@media (max-width: 576px) {
+  .site-header {
+    min-height: 180px;
+
+    /* Cadrage spécifique aux téléphones */
+    background-size: auto 100%;
+    background-position: center center;
+  }
+
+  .site-header .container {
+    padding: 15px 8px;
+  }
+
+  .site-header .d-flex {
+    gap: 10px !important;
+  }
+
+  .site-logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .site-title {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+}
+
 
 .app-container {
  background-color: #c1cfe0;
@@ -245,5 +310,36 @@ body {
   .site-logo {
     width: 1.2cm;
     height: 1.2cm;
+  }
+}
+
+
+
+/* Section vidéo de la page d'accueil */
+.home-video-section {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #000;
+}
+
+/* Vidéo responsive */
+.home-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Adaptation aux smartphones */
+@media (max-width: 576px) {
+  .home-video-section {
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .home-video {
+    aspect-ratio: 16 / 9;
   }
 }
