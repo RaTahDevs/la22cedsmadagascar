@@ -52,3 +52,198 @@ body {
  background-color: #c1cfe0;
  text-align: center;
 }
+
+
+/* ==================================
+   FORMULAIRE DES VISITEURS - CEDS 22
+================================== */
+
+.visitor-section {
+  width: 100%;
+  max-width: 720px;
+  margin: 35px auto;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.visitor-intro {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.visitor-intro h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #17365d;
+  margin-bottom: 12px;
+}
+
+.visitor-intro p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #555555;
+}
+
+.visitor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333333;
+}
+
+.visitor-form .form-control,
+.visitor-form .form-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.visitor-form textarea.form-control {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.visitor-form .form-control:focus,
+.visitor-form .form-select:focus {
+  border-color: #315b91;
+  box-shadow: 0 0 0 3px rgba(49, 91, 145, 0.12);
+  outline: none;
+}
+
+.form-required-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #777777;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.btn-submit,
+.btn-reset {
+  flex: 1;
+  min-height: 50px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit {
+  color: #ffffff;
+  background-color: #17365d;
+}
+
+.btn-submit:hover {
+  background-color: #244d7e;
+}
+
+.btn-reset {
+  color: #333333;
+  background-color: #e9ecef;
+}
+
+.btn-reset:hover {
+  background-color: #d9dee3;
+}
+
+.btn-submit:disabled,
+.btn-reset:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-status {
+  margin: 5px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #eef5ff;
+  color: #17365d;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Adaptation pour smartphone */
+
+@media (max-width: 576px) {
+  .visitor-section {
+    margin: 20px auto;
+    padding: 20px 16px;
+    border-radius: 10px;
+  }
+
+  .visitor-intro h2 {
+    font-size: 1.3rem;
+  }
+
+  .visitor-intro p {
+    font-size: 0.95rem;
+  }
+
+  .visitor-form {
+    gap: 18px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-submit,
+  .btn-reset {
+    width: 100%;
+    min-height: 52px;
+  }
+}
+/* ====================================
+   FIN FORMULAIRE DES VISITEURS
+==================================== */
+
+/* Logo du Header */
+
+.site-logo {
+  width: 2cm;
+  height: 2cm;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Adaptation smartphone */
+
+@media (max-width: 576px) {
+  .site-logo {
+    width: 1.5cm;
+    height: 1.5cm;
+  }
+}
+
+/* Adaptation très petits smartphones */
+
+@media (max-width: 360px) {
+  .site-logo {
+    width: 1.2cm;
+    height: 1.2cm;
+  }
+}
