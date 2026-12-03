@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 const SCRIPT_URL =
@@ -47,12 +46,10 @@ function Home() {
       setFormData(initialForm);
 
       setStatus(
-        "Votre demande a été transmise. Merci pour votre contribution !"
+        "Votre demande a été transmise. Merci pour votre contribution !",
       );
     } catch (error) {
-      setStatus(
-        "Une erreur de connexion est survenue. Veuillez réessayer."
-      );
+      setStatus("Une erreur de connexion est survenue. Veuillez réessayer.");
     } finally {
       setIsSending(false);
     }
@@ -61,7 +58,8 @@ function Home() {
   return (
     <main className="container py-4 py-md-5">
       <h5 className="page-title text-center mb-4">
-        Bienvenue sur le site officiel de la XXIIᵉ promotion du C.E.D.S Madagascar
+        Bienvenue sur le site officiel de la XXIIᵉ promotion du C.E.D.S
+        Madagascar
       </h5>
 
       {/* Vidéo de présentation de la promotion */}
@@ -73,7 +71,8 @@ function Home() {
           muted
           loop
           playsInline
-          preload="metadata"
+          controls
+          preload="auto"
           aria-label="Vidéo de présentation des auditeurs de la XXIIᵉ promotion du C.E.D.S Madagascar"
         >
           Votre navigateur ne prend pas en charge la lecture vidéo.
@@ -84,9 +83,9 @@ function Home() {
         <div className="visitor-intro">
           <h2>Votre message nous intéresse</h2>
           <p>
-            Vous souhaitez nous adresser un commentaire, une suggestion,
-            des vœux ou simplement prendre contact avec notre promotion ?
-            Nous serons heureux de vous lire.
+            Vous souhaitez nous adresser un commentaire, une suggestion, des
+            vœux ou simplement prendre contact avec notre promotion ? Nous
+            serons heureux de vous lire.
           </p>
         </div>
 
@@ -165,9 +164,7 @@ function Home() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="commentaire">
-              Commentaire, suggestion ou vœux
-            </label>
+            <label htmlFor="commentaire">Commentaire, suggestion ou vœux</label>
             <textarea
               id="commentaire"
               name="commentaire"
@@ -179,16 +176,10 @@ function Home() {
             />
           </div>
 
-          <p className="form-required-note">
-            * Champs obligatoires
-          </p>
+          <p className="form-required-note">* Champs obligatoires</p>
 
           <div className="form-actions">
-            <button
-              type="submit"
-              className="btn-submit"
-              disabled={isSending}
-            >
+            <button type="submit" className="btn-submit" disabled={isSending}>
               {isSending ? "Envoi en cours..." : "Envoyer"}
             </button>
 

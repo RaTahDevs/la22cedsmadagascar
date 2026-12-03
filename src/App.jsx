@@ -9,10 +9,7 @@ import Footer from "./components/Footer";
 // Pages
 import Home from "./pages/Home";
 import Presentation from "./pages/Presentation";
-import Auditeurs from "./pages/Auditeurs";
 import Sortie from "./pages/Sortie";
-import Galeries from "./pages/Galeries";
-import Contact from "./pages/Contact";
 
 function App() {
   return (
@@ -29,10 +26,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/presentation" element={<Presentation />} />
-          <Route path="/auditeurs" element={<Auditeurs />} />
           <Route path="/sortie" element={<Sortie />} />
-          <Route path="/galeries" element={<Galeries />} />
-          <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>
 

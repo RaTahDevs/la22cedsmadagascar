@@ -314,7 +314,6 @@ body {
 }
 
 
-
 /* Section vidéo de la page d'accueil */
 .home-video-section {
   width: 100%;
@@ -323,13 +322,13 @@ body {
   background-color: #000;
 }
 
-/* Vidéo responsive */
+/* Vidéo responsive avec commandes intégrées */
 .home-video {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* Adaptation aux smartphones */
@@ -341,5 +340,345 @@ body {
 
   .home-video {
     aspect-ratio: 16 / 9;
+  }
+}
+
+
+
+/* =====================================
+   NAVBAR - CEDS 22
+===================================== */
+
+.site-navbar {
+  width: 100%;
+  background-color: #17365d;
+  padding: 10px 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  border-bottom: 3px solid #d6b66c;
+}
+
+.site-navbar .navbar-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.site-navbar .nav-item {
+  list-style: none;
+}
+
+.site-navbar .nav-link {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+/* Survol des rubriques */
+
+.site-navbar .nav-link:hover {
+  color: #d6b66c;
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Rubrique active */
+
+.site-navbar .nav-link.active,
+.site-navbar .nav-link.active:hover,
+.site-navbar .nav-link.active:focus {
+  color: #17365d !important;
+  background-color: #d6b66c !important;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  opacity: 1;
+}
+
+/* Adaptation aux smartphones */
+
+@media (max-width: 576px) {
+  .site-navbar {
+    padding: 9px 0;
+  }
+
+  .site-navbar .navbar-nav {
+    gap: 4px;
+  }
+
+  .site-navbar .nav-link {
+    font-size: 14px;
+    padding: 11px 9px;
+    border-radius: 7px;
+  }
+}
+
+/* Très petits smartphones */
+
+@media (max-width: 360px) {
+  .site-navbar .navbar-nav {
+    gap: 2px;
+  }
+
+  .site-navbar .nav-link {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+}
+
+
+
+/* =====================================
+   BOOKLET - CEDS 22
+===================================== */
+
+.booklet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+/* Bouton de téléchargement */
+
+.booklet-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background-color: #17365d;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.booklet-download:hover {
+  background-color: #244d7e;
+  color: #ffffff;
+}
+
+/* Visionneuse PDF */
+
+.booklet-viewer {
+  width: 100%;
+  overflow: hidden;
+  background-color: #ffffff;
+  border-radius: 6px;
+}
+
+/* Suppression des espaces entre les pages */
+
+.booklet-viewer .react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.booklet-viewer .react-pdf__Page {
+  margin: 0 auto !important;
+  padding: 0;
+  box-shadow: none;
+  line-height: 0;
+}
+
+.booklet-viewer .react-pdf__Page canvas {
+  display: block !important;
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* Messages de chargement et d'erreur */
+
+.booklet-message {
+  padding: 25px 12px;
+  text-align: center;
+  color: #17365d;
+  font-size: 14px;
+}
+
+/* Adaptation aux smartphones */
+
+@media (max-width: 576px) {
+  .booklet-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .booklet-header .page-title {
+    align-self: center;
+    margin-bottom: 5px;
+  }
+
+  .booklet-download {
+    align-self: flex-end;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .booklet-viewer {
+    border-radius: 0;
+  }
+}
+
+
+
+/* Présentation de la sortie */
+.sortie-presentation {
+  max-width: 950px;
+  margin: 0 auto 45px;
+  padding: 30px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sortie-presentation .page-title {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.sortie-intro {
+  font-size: 17px;
+  line-height: 1.8;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.sortie-subtitle {
+  color: #17365d;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sortie-infos {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  background-color: #ffffff;
+  border-left: 4px solid #d6b66c;
+  border-radius: 6px;
+}
+
+.sortie-infos p,
+.sortie-contacts p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.sortie-message {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 25px 0;
+}
+
+.sortie-contacts {
+  text-align: center;
+}
+
+.sortie-contacts h3 {
+  color: #17365d;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sortie-contacts a {
+  color: #17365d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sortie-contacts a:hover {
+  text-decoration: underline;
+}
+
+.sortie-devise {
+  margin-top: 25px;
+  text-align: center;
+  color: #17365d;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.sortie-devise p {
+  margin-bottom: 8px;
+}
+
+/* Aperçu de l'invitation */
+.sortie-invitation {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sortie-invitation .page-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.invitation-image-container {
+  width: 100%;
+  text-align: center;
+}
+
+.invitation-image {
+  display: block;
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 576px) {
+  .sortie-presentation {
+    padding: 20px 15px;
+    margin-bottom: 35px;
+  }
+
+  .sortie-intro {
+    font-size: 15px;
+  }
+
+  .sortie-subtitle {
+    font-size: 19px;
+  }
+
+  .sortie-infos {
+    padding: 12px;
+  }
+
+  .sortie-infos p,
+  .sortie-contacts p {
+    font-size: 14px;
+  }
+
+  .sortie-message {
+    font-size: 15px;
+  }
+
+  .sortie-devise {
+    font-size: 14px;
+  }
+
+  .invitation-image {
+    border-radius: 4px;
   }
 }
