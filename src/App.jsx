@@ -10,6 +10,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Presentation from "./pages/Presentation";
 import Sortie from "./pages/Sortie";
+import Galeries from "./pages/Galeries";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/presentation" element={<Presentation />} />
           <Route path="/sortie" element={<Sortie />} />
+          <Route path="/galeries" element={<Galeries />} />
         </Routes>
       </main>
 

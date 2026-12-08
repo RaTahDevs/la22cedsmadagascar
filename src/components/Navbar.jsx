@@ -6,6 +6,7 @@ function Navbar() {
     { label: "Accueil", path: "/" },
     { label: "Booklet", path: "/presentation" },
     { label: "Sortie de promotion", path: "/sortie" },
+    { label: "Galeries", path: "/galeries" },
   ];
 
   return (
