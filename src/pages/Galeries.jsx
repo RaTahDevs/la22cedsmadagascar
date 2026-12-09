@@ -58,10 +58,16 @@ function Galeries() {
     };
   }, [selectedIndex, photos.length]);
 
+  function obtenirLienTelechargement(photo) {
+    return `/api/download-photo?id=${encodeURIComponent(photo.id)}`;
+  }
+
   return (
     <section className="galeries-page">
       <div className="galeries-header">
-        <span className="galeries-subtitle">XXIIᵉ PROMOTION C.E.D.S MADAGASCAR</span>
+        <span className="galeries-subtitle">
+          XXIIᵉ PROMOTION C.E.D.S MADAGASCAR
+        </span>
 
         <h1>Nos Galeries Photos</h1>
 
@@ -100,21 +106,33 @@ function Galeries() {
       {!loading && !error && photos.length > 0 && (
         <div className="galeries-grid">
           {photos.map((photo, index) => (
-            <button
-              className="galeries-item"
-              key={photo.id}
-              onClick={() => setSelectedIndex(index)}
-              aria-label={`Afficher la photo ${index + 1} : ${photo.name}`}
-            >
-              <img
-                src={photo.thumbnailUrl}
-                alt={`Souvenir de la XXIIe promotion, photo ${index + 1}`}
-                loading="lazy"
-              />
-              <span className="galeries-zoom">
-                <i className="bi bi-arrows-fullscreen"></i>
-              </span>
-            </button>
+            <div className="galeries-item-wrapper" key={photo.id}>
+              <button
+                className="galeries-item"
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`Afficher la photo ${index + 1} : ${photo.name}`}
+              >
+                <img
+                  src={photo.thumbnailUrl}
+                  alt={`Souvenir de la XXIIe promotion, photo ${index + 1}`}
+                  loading="lazy"
+                />
+
+                <span className="galeries-zoom">
+                  <i className="bi bi-arrows-fullscreen"></i>
+                </span>
+              </button>
+
+              <a
+                className="galeries-download"
+                href={obtenirLienTelechargement(photo)}
+                download
+                aria-label={`Télécharger ${photo.name}`}
+                title="Télécharger cette photo"
+              >
+                <i className="bi bi-download"></i>
+              </a>
+            </div>
           ))}
         </div>
       )}
@@ -154,9 +172,21 @@ function Galeries() {
               src={photos[selectedIndex].thumbnailUrl}
               alt={`Photo ${selectedIndex + 1}`}
             />
-            <p>
-              Photo {selectedIndex + 1} / {photos.length}
-            </p>
+
+            <div className="galeries-lightbox-actions">
+              <p>
+                Photo {selectedIndex + 1} / {photos.length}
+              </p>
+
+              <a
+                className="galeries-download-lightbox"
+                href={obtenirLienTelechargement(photos[selectedIndex])}
+                download
+              >
+                <i className="bi bi-download"></i>
+                Télécharger la photo
+              </a>
+            </div>
           </div>
 
           <button

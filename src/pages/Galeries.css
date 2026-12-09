@@ -231,3 +231,85 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+
+
+
+/* Conteneur de chaque photo */
+.galeries-item-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Bouton de téléchargement sur les miniatures */
+.galeries-download {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+  background: rgba(24, 59, 89, 0.9);
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.galeries-item-wrapper:hover .galeries-download {
+  opacity: 1;
+}
+
+.galeries-download:hover {
+  color: white;
+  background: #a47c35;
+  transform: scale(1.08);
+}
+
+/* Actions dans la visionneuse */
+.galeries-lightbox-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.galeries-lightbox-actions p {
+  margin: 0;
+}
+
+.galeries-download-lightbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 20px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  background: #a47c35;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.galeries-download-lightbox:hover {
+  color: white;
+  background: #896526;
+}
+
+/* Sur écran tactile, afficher toujours le bouton */
+@media (hover: none) {
+  .galeries-download {
+    opacity: 1;
+  }
+}
