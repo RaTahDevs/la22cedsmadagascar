@@ -3,24 +3,25 @@ import { useEffect, useState } from "react";
 import "./Galeries.css";
 
 function Galeries() {
-  const [photos, setPhotos] = useState([]);
+  const [albums, setAlbums] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [albumSelectionne, setAlbumSelectionne] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
 
-  async function chargerPhotos() {
+  async function chargerAlbums() {
     setLoading(true);
     setError("");
 
     try {
-      const response = await fetch("/api/photos");
+      const response = await fetch("/api/albums");
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.error || "Impossible de charger les photos.");
+        throw new Error(data.error || "Impossible de charger les albums.");
       }
 
-      setPhotos(data.photos || []);
+      setAlbums(data.albums || []);
     } catch (err) {
       setError(err.message || "Une erreur est survenue.");
     } finally {
@@ -29,8 +30,18 @@ function Galeries() {
   }
 
   useEffect(() => {
-    chargerPhotos();
+    chargerAlbums();
   }, []);
+
+  const medias = albumSelectionne?.medias || [];
+
+  const photos = medias.filter((media) =>
+    media.mimeType?.startsWith("image/")
+  );
+
+  const nombreVideos = medias.filter((media) =>
+    media.mimeType?.startsWith("video/")
+  ).length;
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -58,8 +69,22 @@ function Galeries() {
     };
   }, [selectedIndex, photos.length]);
 
-  function obtenirLienTelechargement(photo) {
-    return `/api/download-photo?id=${encodeURIComponent(photo.id)}`;
+  function obtenirLienTelechargement(media) {
+    return `/api/download-media?id=${encodeURIComponent(media.id)}`;
+  }
+
+  function obtenirLienTelechargementAlbum(album) {
+    return `/api/download-album?id=${encodeURIComponent(album.id)}`;
+  }
+
+  function ouvrirAlbum(album) {
+    setAlbumSelectionne(album);
+    setSelectedIndex(null);
+  }
+
+  function retournerAuxAlbums() {
+    setAlbumSelectionne(null);
+    setSelectedIndex(null);
   }
 
   return (
@@ -69,16 +94,37 @@ function Galeries() {
           XXIIᵉ PROMOTION C.E.D.S MADAGASCAR
         </span>
 
-        <h1>Nos Galeries Photos</h1>
+        <h1>Nos Galeries Photos et Vidéos</h1>
 
         <p>
           Revivez les moments forts, les rencontres et les souvenirs
           inoubliables de notre promotion.
         </p>
 
-        {!loading && !error && (
+        {!loading && !error && !albumSelectionne && (
           <div className="galeries-counter">
-            {photos.length} photo{photos.length > 1 ? "s" : ""}
+            {albums.length} album{albums.length > 1 ? "s" : ""} disponible
+            {albums.length > 1 ? "s" : ""}
+          </div>
+        )}
+
+        {albumSelectionne && (
+          <div className="galeries-album-actions">
+            <button
+              className="galeries-back-button"
+              onClick={retournerAuxAlbums}
+            >
+              <i className="bi bi-arrow-left"></i>
+              Retour aux albums
+            </button>
+
+            <a
+              className="galeries-download-album"
+              href={obtenirLienTelechargementAlbum(albumSelectionne)}
+            >
+              <i className="bi bi-file-earmark-zip"></i>
+              Télécharger l'album (ZIP)
+            </a>
           </div>
         )}
       </div>
@@ -93,48 +139,146 @@ function Galeries() {
       {!loading && error && (
         <div className="galeries-message galeries-error">
           <p>{error}</p>
-          <button onClick={chargerPhotos}>Réessayer</button>
+          <button onClick={chargerAlbums}>Réessayer</button>
         </div>
       )}
 
-      {!loading && !error && photos.length === 0 && (
+      {!loading && !error && !albumSelectionne && albums.length === 0 && (
         <div className="galeries-message">
-          <p>Aucune photo n'est disponible pour le moment.</p>
+          <p>Aucun album n'est disponible pour le moment.</p>
         </div>
       )}
 
-      {!loading && !error && photos.length > 0 && (
-        <div className="galeries-grid">
-          {photos.map((photo, index) => (
-            <div className="galeries-item-wrapper" key={photo.id}>
+      {!loading && !error && !albumSelectionne && albums.length > 0 && (
+        <div className="galeries-albums-grid">
+          {albums.map((album) => {
+            const premiereImage = album.medias?.find((media) =>
+              media.mimeType?.startsWith("image/")
+            );
+
+            const couverture =
+              premiereImage?.thumbnailUrl || album.medias?.[0]?.thumbnailUrl;
+
+            const nombrePhotos = album.medias?.filter((media) =>
+              media.mimeType?.startsWith("image/")
+            ).length || 0;
+
+            const nombreVideos = album.medias?.filter((media) =>
+              media.mimeType?.startsWith("video/")
+            ).length || 0;
+
+            return (
               <button
-                className="galeries-item"
-                onClick={() => setSelectedIndex(index)}
-                aria-label={`Afficher la photo ${index + 1} : ${photo.name}`}
+                className="galeries-album-card"
+                key={album.id}
+                onClick={() => ouvrirAlbum(album)}
               >
-                <img
-                  src={photo.thumbnailUrl}
-                  alt={`Souvenir de la XXIIe promotion, photo ${index + 1}`}
-                  loading="lazy"
-                />
+                <div className="galeries-album-cover">
+                  {couverture ? (
+                    <img src={couverture} alt={album.name} loading="lazy" />
+                  ) : (
+                    <div className="galeries-album-placeholder">
+                      <i className="bi bi-images"></i>
+                    </div>
+                  )}
 
-                <span className="galeries-zoom">
-                  <i className="bi bi-arrows-fullscreen"></i>
-                </span>
+                  <span className="galeries-album-overlay">
+                    <i className="bi bi-folder2-open"></i>
+                    Voir l'album
+                  </span>
+                </div>
+
+                <div className="galeries-album-info">
+                  <h3>{album.name}</h3>
+
+                  <p>
+                    <span>
+                      <i className="bi bi-image"></i>
+                      {nombrePhotos} photo{nombrePhotos > 1 ? "s" : ""}
+                    </span>
+
+                    <span>
+                      <i className="bi bi-camera-video"></i>
+                      {nombreVideos} vidéo{nombreVideos > 1 ? "s" : ""}
+                    </span>
+                  </p>
+                </div>
               </button>
-
-              <a
-                className="galeries-download"
-                href={obtenirLienTelechargement(photo)}
-                download
-                aria-label={`Télécharger ${photo.name}`}
-                title="Télécharger cette photo"
-              >
-                <i className="bi bi-download"></i>
-              </a>
-            </div>
-          ))}
+            );
+          })}
         </div>
+      )}
+
+      {!loading && !error && albumSelectionne && (
+        <>
+          <div className="galeries-album-heading">
+            <h2>{albumSelectionne.name}</h2>
+
+            <p>
+              {photos.length} photo{photos.length > 1 ? "s" : ""} et{" "}
+              {nombreVideos} vidéo{nombreVideos > 1 ? "s" : ""}
+            </p>
+          </div>
+
+          {medias.length === 0 ? (
+            <div className="galeries-message">
+              <p>Cet album ne contient aucun média.</p>
+            </div>
+          ) : (
+            <div className="galeries-grid">
+              {medias.map((media) => {
+                const estUnePhoto = media.mimeType?.startsWith("image/");
+                const indexPhoto = photos.findIndex(
+                  (photo) => photo.id === media.id
+                );
+
+                return (
+                  <div className="galeries-item-wrapper" key={media.id}>
+                    {estUnePhoto ? (
+                      <button
+                        className="galeries-item"
+                        onClick={() => setSelectedIndex(indexPhoto)}
+                        aria-label={`Afficher ${media.name}`}
+                      >
+                        <img
+                          src={media.thumbnailUrl}
+                          alt={media.name}
+                          loading="lazy"
+                        />
+
+                        <span className="galeries-zoom">
+                          <i className="bi bi-arrows-fullscreen"></i>
+                        </span>
+                      </button>
+                    ) : (
+                      <div className="galeries-video">
+                        <iframe
+                          src={`https://drive.google.com/file/d/${media.id}/preview`}
+                          title={media.name}
+                          allow="autoplay"
+                          allowFullScreen
+                        ></iframe>
+                      </div>
+                    )}
+
+                    <a
+                      className="galeries-download"
+                      href={obtenirLienTelechargement(media)}
+                      aria-label={`Télécharger ${media.name}`}
+                      title="Télécharger ce média"
+                    >
+                      <i className="bi bi-download"></i>
+                    </a>
+
+                    <div className="galeries-media-name" title={media.name}>
+                      {media.name}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </>
       )}
 
       {selectedIndex !== null && photos[selectedIndex] && (
@@ -151,18 +295,20 @@ function Galeries() {
             <i className="bi bi-x-lg"></i>
           </button>
 
-          <button
-            className="galeries-nav galeries-prev"
-            onClick={(event) => {
-              event.stopPropagation();
-              setSelectedIndex(
-                (selectedIndex - 1 + photos.length) % photos.length
-              );
-            }}
-            aria-label="Photo précédente"
-          >
-            <i className="bi bi-chevron-left"></i>
-          </button>
+          {photos.length > 1 && (
+            <button
+              className="galeries-nav galeries-prev"
+              onClick={(event) => {
+                event.stopPropagation();
+                setSelectedIndex(
+                  (selectedIndex - 1 + photos.length) % photos.length
+                );
+              }}
+              aria-label="Photo précédente"
+            >
+              <i className="bi bi-chevron-left"></i>
+            </button>
+          )}
 
           <div
             className="galeries-lightbox-content"
@@ -170,7 +316,7 @@ function Galeries() {
           >
             <img
               src={photos[selectedIndex].thumbnailUrl}
-              alt={`Photo ${selectedIndex + 1}`}
+              alt={photos[selectedIndex].name}
             />
 
             <div className="galeries-lightbox-actions">
@@ -181,7 +327,6 @@ function Galeries() {
               <a
                 className="galeries-download-lightbox"
                 href={obtenirLienTelechargement(photos[selectedIndex])}
-                download
               >
                 <i className="bi bi-download"></i>
                 Télécharger la photo
@@ -189,16 +334,18 @@ function Galeries() {
             </div>
           </div>
 
-          <button
-            className="galeries-nav galeries-next"
-            onClick={(event) => {
-              event.stopPropagation();
-              setSelectedIndex((selectedIndex + 1) % photos.length);
-            }}
-            aria-label="Photo suivante"
-          >
-            <i className="bi bi-chevron-right"></i>
-          </button>
+          {photos.length > 1 && (
+            <button
+              className="galeries-nav galeries-next"
+              onClick={(event) => {
+                event.stopPropagation();
+                setSelectedIndex((selectedIndex + 1) % photos.length);
+              }}
+              aria-label="Photo suivante"
+            >
+              <i className="bi bi-chevron-right"></i>
+            </button>
+          )}
         </div>
       )}
     </section>

@@ -1,4 +1,8 @@
 
+/* =========================================
+   PAGE PRINCIPALE
+========================================= */
+
 .galeries-page {
   width: 100%;
   max-width: 1250px;
@@ -27,7 +31,7 @@
   margin-bottom: 15px;
 }
 
-.galeries-header p {
+.galeries-header > p {
   color: #687786;
   max-width: 650px;
   margin: 0 auto;
@@ -41,10 +45,215 @@
   font-size: 14px;
 }
 
+/* =========================================
+   BOUTONS DE NAVIGATION ET TÉLÉCHARGEMENT
+========================================= */
+
+.galeries-album-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.galeries-back-button,
+.galeries-download-album {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 11px 19px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.galeries-back-button {
+  color: #183b59;
+  background: #eef2f6;
+  border: 1px solid #dce3ea;
+}
+
+.galeries-back-button:hover {
+  color: white;
+  background: #183b59;
+}
+
+.galeries-download-album {
+  color: white;
+  background: #a47c35;
+  border: 1px solid #a47c35;
+}
+
+.galeries-download-album:hover {
+  color: white;
+  background: #896526;
+  border-color: #896526;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   GRILLE DES ALBUMS
+========================================= */
+
+.galeries-albums-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.galeries-album-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background: white;
+  border: 1px solid #e5e9ed;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(24, 59, 89, 0.07);
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.galeries-album-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(24, 59, 89, 0.15);
+}
+
+.galeries-album-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #edf0f3;
+}
+
+.galeries-album-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.galeries-album-card:hover .galeries-album-cover img {
+  transform: scale(1.07);
+}
+
+.galeries-album-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #a47c35;
+  font-size: 55px;
+  background: #eef2f6;
+}
+
+.galeries-album-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(15, 35, 55, 0.55);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.galeries-album-card:hover .galeries-album-overlay {
+  opacity: 1;
+}
+
+.galeries-album-overlay i {
+  font-size: 22px;
+}
+
+.galeries-album-info {
+  padding: 18px 18px 16px;
+}
+
+.galeries-album-info h3 {
+  margin: 0 0 12px;
+  color: #183b59;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.galeries-album-info p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  color: #687786;
+  font-size: 13px;
+}
+
+.galeries-album-info p span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.galeries-album-info p i {
+  color: #a47c35;
+}
+
+/* =========================================
+   TITRE DE L'ALBUM SÉLECTIONNÉ
+========================================= */
+
+.galeries-album-heading {
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+.galeries-album-heading h2 {
+  color: #183b59;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.galeries-album-heading p {
+  color: #687786;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* =========================================
+   GRILLE DES PHOTOS ET VIDÉOS
+========================================= */
+
 .galeries-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.galeries-item-wrapper {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e5e9ed;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(24, 59, 89, 0.07);
 }
 
 .galeries-item {
@@ -55,16 +264,15 @@
   padding: 0;
   overflow: hidden;
   border: none;
-  border-radius: 10px;
   background: #edf0f3;
   cursor: pointer;
 }
 
 .galeries-item img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   transition: transform 0.4s ease;
 }
 
@@ -89,10 +297,83 @@
   opacity: 1;
 }
 
+/* =========================================
+   LECTEUR VIDÉO
+========================================= */
+
+.galeries-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #111;
+}
+
+.galeries-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* =========================================
+   NOM DES MÉDIAS
+========================================= */
+
+.galeries-media-name {
+  padding: 11px 55px 11px 12px;
+  overflow: hidden;
+  color: #526273;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: white;
+}
+
+/* =========================================
+   BOUTON DE TÉLÉCHARGEMENT
+========================================= */
+
+.galeries-download {
+  position: absolute;
+  right: 12px;
+  bottom: 48px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: white;
+  font-size: 17px;
+  text-decoration: none;
+  background: rgba(24, 59, 89, 0.92);
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.galeries-item-wrapper:hover .galeries-download {
+  opacity: 1;
+}
+
+.galeries-download:hover {
+  color: white;
+  background: #a47c35;
+  transform: scale(1.08);
+}
+
+/* =========================================
+   CHARGEMENT ET MESSAGES
+========================================= */
+
 .galeries-message {
-  text-align: center;
   padding: 55px 20px;
   color: #687786;
+  text-align: center;
 }
 
 .galeries-error {
@@ -102,10 +383,10 @@
 .galeries-error button {
   margin-top: 12px;
   padding: 10px 20px;
+  color: white;
+  background: #183b59;
   border: none;
   border-radius: 6px;
-  background: #183b59;
-  color: white;
   cursor: pointer;
 }
 
@@ -124,6 +405,10 @@
     transform: rotate(360deg);
   }
 }
+
+/* =========================================
+   VISIONNEUSE PHOTO
+========================================= */
 
 .galeries-lightbox {
   position: fixed;
@@ -145,16 +430,48 @@
 .galeries-lightbox-content img {
   display: block;
   max-width: 100%;
-  max-height: calc(100vh - 140px);
+  max-height: calc(100vh - 170px);
   object-fit: contain;
   margin: auto;
 }
 
-.galeries-lightbox-content p {
-  color: white;
+.galeries-lightbox-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   margin-top: 15px;
+}
+
+.galeries-lightbox-actions p {
+  margin: 0;
+  color: white;
   font-size: 14px;
 }
+
+.galeries-download-lightbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 20px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  background: #a47c35;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.galeries-download-lightbox:hover {
+  color: white;
+  background: #896526;
+}
+
+/* =========================================
+   BOUTONS DE LA VISIONNEUSE
+========================================= */
 
 .galeries-close,
 .galeries-nav {
@@ -199,115 +516,111 @@
   right: 20px;
 }
 
-@media (max-width: 768px) {
+/* =========================================
+   RESPONSIVE : TABLETTES
+========================================= */
+
+@media (max-width: 900px) {
+  .galeries-albums-grid,
+  .galeries-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE : MOBILES
+========================================= */
+
+@media (max-width: 600px) {
   .galeries-page {
     padding: 40px 16px 55px;
   }
 
+  .galeries-header {
+    margin-bottom: 32px;
+  }
+
+  .galeries-albums-grid,
   .galeries-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
+  .galeries-album-info {
+    padding: 12px;
+  }
+
+  .galeries-album-info h3 {
+    font-size: 14px;
+  }
+
+  .galeries-album-info p {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .galeries-media-name {
+    padding: 9px 40px 9px 9px;
+    font-size: 11px;
+  }
+
+  .galeries-download {
+    right: 7px;
+    bottom: 43px;
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    opacity: 1;
+  }
+
   .galeries-lightbox {
-    padding: 60px 45px;
+    padding: 60px 40px;
   }
 
   .galeries-prev {
-    left: 5px;
+    left: 4px;
   }
 
   .galeries-next {
-    right: 5px;
+    right: 4px;
+  }
+
+  .galeries-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .galeries-close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .galeries-album-actions {
+    flex-direction: column;
+  }
+
+  .galeries-back-button,
+  .galeries-download-album {
+    width: 100%;
+    max-width: 280px;
   }
 }
 
-@media (max-width: 480px) {
+/* =========================================
+   PETITS ÉCRANS
+========================================= */
+
+@media (max-width: 380px) {
+  .galeries-albums-grid,
   .galeries-grid {
     grid-template-columns: 1fr;
   }
-
-  .galeries-item {
-    aspect-ratio: 4 / 3;
-  }
 }
 
+/* Affichage des téléchargements sur écran tactile */
 
-
-
-/* Conteneur de chaque photo */
-.galeries-item-wrapper {
-  position: relative;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-/* Bouton de téléchargement sur les miniatures */
-.galeries-download {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  color: white;
-  font-size: 18px;
-  text-decoration: none;
-  background: rgba(24, 59, 89, 0.9);
-  border-radius: 50%;
-  opacity: 0;
-  transition:
-    opacity 0.3s ease,
-    background 0.3s ease,
-    transform 0.3s ease;
-}
-
-.galeries-item-wrapper:hover .galeries-download {
-  opacity: 1;
-}
-
-.galeries-download:hover {
-  color: white;
-  background: #a47c35;
-  transform: scale(1.08);
-}
-
-/* Actions dans la visionneuse */
-.galeries-lightbox-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.galeries-lightbox-actions p {
-  margin: 0;
-}
-
-.galeries-download-lightbox {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 10px 20px;
-  color: white;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  background: #a47c35;
-  border-radius: 6px;
-  transition: background 0.2s ease;
-}
-
-.galeries-download-lightbox:hover {
-  color: white;
-  background: #896526;
-}
-
-/* Sur écran tactile, afficher toujours le bouton */
 @media (hover: none) {
   .galeries-download {
     opacity: 1;
